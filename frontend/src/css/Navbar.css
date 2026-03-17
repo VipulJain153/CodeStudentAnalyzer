@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
+@import "tailwindcss";
+#nav {
+
+    /* for small screens */
+    @apply flex flex-row justify-around w-full fixed top-0 items-center left-0 z-50 backdrop-blur-xl bg-white/10 border-b border-white/20;
+
+    /* for medium screens */
+    @apply md:justify-between md:py-5;
+}
+
+#NAVlogo {
+
+    /* for small screens */
+    @apply flex flex-row-reverse pt-1 text-[#2d333a] pb-1.5 ml-4;
+    text-shadow:0 0 5px white,0 0 10px white,0 0 20px white;
+
+}
+
+#NAVlogo h1 {
+    /* for small screens */
+    @apply mx-1;
+    /* for medium screens */
+    @apply md:text-xl;
+}
+
+#NAVlogo svg {
+
+    /* for small screens */
+    @apply size-6 drop-shadow-[0_0_6px_rgba(190,220,255,1)] fill-white;
+    /* for medium screens */
+    @apply md:size-8;
+
+}
+
+#navlist {
+
+    /* for small screens */
+    @apply absolute top-full left-0 w-full flex flex-col items-center 
+            overflow-hidden transition-all duration-500 ease-in-out opacity-0 max-h-0;
+
+    /* for medium screens */
+    @apply md:flex md:items-center md:flex-row md:justify-around md:w-3xl md:opacity-100 md:max-h-none md:relative;
+
+}
+
+.nav-link {
+
+    /* for small screens */
+    @apply text-[#f5f6fa] transition-all duration-1000 font-['Orbitron'] cursor-pointer;
+}
+
+.nav-link:hover {
+    /* for small screens */
+    @apply text-amber-100;
+}
+
+/* HAMBURGER MENU */
+
+#hamburger-menu {
+    @apply md:hidden cursor-pointer;
+}
+
+.line {
+    @apply w-8 bg-white h-1 m-1 rounded-2xl shadow-2xs shadow-olive-700 transition-all duration-700;
+}
+
+.open-navlist {
+     @apply flex absolute !max-h-75 !opacity-100 w-full flex-col items-center  bg-white/10 backdrop-blur-lg  border-b border-white/20;   
+}
+
+@keyframes dropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes linkdrop {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

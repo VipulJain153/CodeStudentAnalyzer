@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Modern+Antiqua&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+US+Modern+Guides&display=swap');
+@import "tailwindcss";
+
+#header {
+    /* for small devices */
+  @apply bg-[url("../assets/headerBG.jpg")] bg-cover bg-center h-[100vh] pt-24 relative;
+}
+
+#header::before {
+    /* for small devices */
+  content: "";
+  @apply absolute inset-0 bg-black/40;
+}
+
+#header .heading {
+    /* for small devices */
+  @apply relative z-10 text-center;
+}
+
+#header .heading h1 {
+    /* for small and medium devices */
+  @apply text-[18px] md:text-4xl text-white font-bold relative z-10 mb-10 font-['Playwrite_US_Modern_Guides'] font-bold;
+}
+
+#hero-section {
+  /* for small screens  */
+  @apply flex flex-col justify-center items-center px-5;
+  /* for medium screens */
+  @apply md:flex-row md:justify-around;
+}
+#hero-section p{
+  /* for small screens  */
+  @apply text-white z-10 mb-5 font-['Modern_Antiqua'] italic;
+  /* for medium screens */
+  @apply md:text-3xl;
+}
+
+#hero-section .hero-image-slider{
+  /* for small screens  */
+  @apply transition-all duration-500 z-10 rounded h-50 w-50 shadow-2xl drop-shadow-2xl bg-cover bg-no-repeat bg-center;
+  animation: slider 15s infinite;
+  /* for medium screens */
+  @apply md:h-[400px] md:w-[400px];
+}
+
+@keyframes slider {
+  0%, 24% {
+    background-image: url("../assets/hero1.jpg");
+  }
+  25%, 49% {
+    background-image: url("../assets/hero2.jpg");
+  }
+  50%, 74% {
+    background-image: url("../assets/hero3.jpg");
+  }
+  75%, 100% {
+    background-image: url("../assets/hero4.jpg");
+  }
+}
+
+.header-btns {
+  /* for small devices */
+  @apply flex items-center justify-center;
+  /* for medium devices */
+  @apply md:justify-start;
+}
+
+.btn1 {
+  /* for small devices */
+  @apply bg-white text-purple-700 px-3 py-2 rounded-lg font-semibold shadow-lg hover:scale-105 cursor-pointer transition-all duration-500 z-10 mr-3;
+}
+
+.btn2 {
+  /* for small devices */
+  @apply border border-white text-white px-3 py-2 rounded-lg hover:bg-white hover:text-purple-700 cursor-pointer transition-all duration-500 z-10;
+}
+
+.hero-content-wrapper {
+  /* for small devices */
+  @apply flex flex-col mb-4;
+  /* for medium devices */
+  @apply md:mb-0;
+}
